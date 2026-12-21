@@ -1634,3 +1634,167 @@ img, svg {
     transform: none;
     }
 }
+
+/* ============================================================
+   THEME TOGGLE BUTTON
+   ============================================================ */
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--ink);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s var(--transition);
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: rotate(-12deg);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle .icon-sun { display: none; }
+
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
+
+/* ============================================================
+   DARK THEME
+   ============================================================ */
+:root[data-theme="dark"] {
+  --bg: #0E1117;
+  --bg-card: #161B24;
+  --bg-card-alt: #1C222D;
+  --ink: #F2F4F8;
+  --ink-soft: #C7CDD8;
+  --muted: #8B94A3;
+  --blue: #4D8BFF;
+  --blue-bright: #6BA1FF;
+  --blue-soft: rgba(77, 139, 255, 0.12);
+  --blue-border: rgba(77, 139, 255, 0.4);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  color-scheme: dark;
+}
+
+/* Header */
+[data-theme="dark"] .site-header {
+  background: rgba(14, 17, 23, 0.88);
+}
+[data-theme="dark"] .site-header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Hero card + chip */
+[data-theme="dark"] .hero-card-wrap::after { background: rgba(0, 0, 0, 0.35); }
+[data-theme="dark"] .hero-card { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); }
+
+[data-theme="dark"] .chip-svg-box {
+  background: #11161F;
+  border-color: var(--border);
+}
+/* Invert the central chip + end nodes so they read on dark */
+[data-theme="dark"] .chip-svg-box svg rect[fill="#0B0E14"] { fill: #E8ECF3; }
+[data-theme="dark"] .chip-svg-box svg circle[fill="#FAF9F5"] { fill: #0E1117; }
+[data-theme="dark"] #chipGrid path { stroke: rgba(255, 255, 255, 0.05); }
+
+/* Trace dividers */
+[data-theme="dark"] .trace-strip svg path { stroke: var(--blue); }
+[data-theme="dark"] .trace-strip svg circle { fill: var(--blue); }
+
+/* Section rails */
+[data-theme="dark"] .section-shell::before { background: rgba(255, 255, 255, 0.12); }
+
+/* Shadows on dark */
+[data-theme="dark"] .channel-box,
+[data-theme="dark"] .project-card,
+[data-theme="dark"] .edu-card {
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+}
+[data-theme="dark"] .project-card:hover,
+[data-theme="dark"] .cred-card:hover,
+[data-theme="dark"] .exp-card:hover {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* Skill list separators */
+[data-theme="dark"] .skill-list li { border-bottom-color: rgba(255, 255, 255, 0.07); }
+
+/* Status pill */
+[data-theme="dark"] .nav-status {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* Buttons & pills */
+[data-theme="dark"] .btn-primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+[data-theme="dark"] .btn-primary:hover {
+  background: var(--blue-bright);
+  border-color: var(--blue-bright);
+  box-shadow: 0 8px 20px rgba(77, 139, 255, 0.35);
+}
+[data-theme="dark"] .filter-pill {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--ink-soft);
+}
+[data-theme="dark"] .filter-pill.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+/* Project blueprint panels */
+[data-theme="dark"] .project-visual {
+  background-color: #101826;
+  border-bottom-color: var(--border);
+}
+[data-theme="dark"] .visual-caption { color: rgba(255, 255, 255, 0.4); }
+
+/* Credential badges & banners */
+[data-theme="dark"] .cred-badge-rank {
+  background: #202733;
+  color: #E8ECF3;
+  border: 1px solid var(--border-strong);
+}
+[data-theme="dark"] .cert-banner {
+  background: #11161F;
+  border-color: var(--border-strong);
+}
+[data-theme="dark"] .nsct-score {
+  background: #11161F;
+  border: 1px solid var(--border-strong);
+}
+
+/* Diamond badges */
+[data-theme="dark"] .diamond-badge { background: var(--bg-card); }
+
+/* Certification card in dark mode */
+[data-theme="dark"] .cred-card.cert-card,
+[data-theme="dark"] .cert-banner {
+  background: #11161F;
+  border-color: var(--border-strong);
+}
+
+/* RISC-V datapath blocks (IF, ID, EX, MEM, WB) in dark mode */
+[data-theme="dark"] .project-card.featured .visual-diagram rect {
+  fill: #0E1117;
+}
+
+/* Brighten the block labels slightly in dark mode */
+[data-theme="dark"] .project-card.featured .visual-diagram g {
+  fill: #4D8BFF;
+}

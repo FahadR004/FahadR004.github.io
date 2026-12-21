@@ -220,4 +220,49 @@ applySkillFilter('lang');
     setupCopyButton('copyEmailBtn', 'fahad.rasheed004@gmail.com');
     setupCopyButton('copyPhoneBtn', '+92-333-1261016');
 
+    /* ------------------------------------------------------------
+    8. Dark Mode Toggle (persisted + respects OS preference)
+    ------------------------------------------------------------ */
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    function getStoredTheme() {
+    try { return localStorage.getItem('theme'); } catch (e) { return null; }
+    }
+
+    function storeTheme(theme) {
+    try { localStorage.setItem('theme', theme); } catch (e) { /* ignore */ }
+    }
+
+    function applyTheme(theme) {
+    if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        themeToggle.setAttribute('aria-pressed', 'true');
+        themeToggle.setAttribute('aria-label', 'Switch to light mode');
+    } else {
+        root.removeAttribute('data-theme');
+        themeToggle.setAttribute('aria-pressed', 'false');
+        themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+    }
+    }
+
+    const storedTheme = getStoredTheme();
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(storedTheme || (prefersDark ? 'dark' : 'light'));
+
+    themeToggle.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const nextTheme = isDark ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    storeTheme(nextTheme);
+    });
+
+    // Follow OS changes if user hasn't picked a theme yet
+    if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener && mq.addEventListener('change', (e) => {
+        if (!getStoredTheme()) applyTheme(e.matches ? 'dark' : 'light');
+    });
+    }
+
 })();
