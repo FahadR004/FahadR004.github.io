@@ -1328,6 +1328,20 @@ img, svg {
     margin-bottom: 0;
 }
 
+/* NSCT featured score card */
+.cred-card.cred-featured {
+  grid-column: 1 / -1;
+  border-left: 2.5px solid var(--blue);
+}
+
+.nsct-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
 /* ============================================================
     CONTACT SECTION
     ============================================================ */
